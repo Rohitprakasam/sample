@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import SecretGate from "./pages/SecretGate";
 import Dashboard from "./pages/Dashboard";
 import DayOne from "./pages/DayOne";
+import DayTwo from "./pages/DayTwo";
 import DayPage from "./pages/DayPage";
 import NotFound from "./pages/NotFound";
 
@@ -21,6 +22,7 @@ const App = () => (
           <Route path="/" element={<SecretGate />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/day/1" element={<DayOne />} />
+          <Route path="/day/2" element={<DayTwo />} />
           <Route path="/day/:dayNumber" element={<DayPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
