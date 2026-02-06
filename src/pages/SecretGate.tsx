@@ -14,7 +14,7 @@ const CHALLENGES = [
   {
     id: 1,
     question: "The date we became us 🌙",
-    answers: ["14-02-2024", "14/02/2024", "Feb 14 2024"],
+    answers: ["14-02-2026", "14/02/2026", "Feb 14 2026"],
     placeholder: "dd-mm-yyyy"
   },
   {

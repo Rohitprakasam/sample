@@ -210,9 +210,10 @@ const SlidingPuzzle = ({ imageUrl, size = 3, onComplete }: SlidingPuzzleProps) =
               <div
                 className="w-full h-full"
                 style={{
-                  backgroundImage: `url(${imageUrl})`,
-                  backgroundSize: `${size * 100}% `,
-                  backgroundPosition: `${originalCol * (100 / (size - 1))}% ${originalRow * (100 / (size - 1))}% `,
+                  backgroundImage: `url("${imageUrl}")`,
+                  backgroundSize: `${size * 100}%`,
+                  backgroundPosition: `${originalCol * (100 / (size - 1))}% ${originalRow * (100 / (size - 1))}%`,
+                  backgroundRepeat: 'no-repeat',
                 }}
               />
 

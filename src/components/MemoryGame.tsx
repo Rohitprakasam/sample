@@ -5,7 +5,7 @@ import { Shuffle } from 'lucide-react';
 interface Card {
   id: number;
   pairId: number;
-  emoji: string;
+  imageUrl: string;
   isFlipped: boolean;
   isMatched: boolean;
 }
@@ -13,15 +13,6 @@ interface Card {
 interface MemoryGameProps {
   onComplete: () => void;
 }
-
-const cardPairs = [
-  { emoji: '💬', label: 'First Chat' },
-  { emoji: '📞', label: 'First Call' },
-  { emoji: '😂', label: 'First Laugh' },
-  { emoji: '👋', label: 'First Hi' },
-  { emoji: '🥰', label: 'First Date' },
-  { emoji: '🌹', label: 'First Rose' },
-];
 
 const MemoryGame = ({ onComplete }: MemoryGameProps) => {
   const [cards, setCards] = useState<Card[]>([]);
@@ -32,13 +23,25 @@ const MemoryGame = ({ onComplete }: MemoryGameProps) => {
 
   const initializeGame = () => {
     const gameCards: Card[] = [];
-    cardPairs.forEach((pair, index) => {
-      // Create two cards for each pair
+    // We have 6 match folders: match 1 to match 6
+    for (let i = 1; i <= 6; i++) {
       gameCards.push(
-        { id: index * 2, pairId: index, emoji: pair.emoji, isFlipped: false, isMatched: false },
-        { id: index * 2 + 1, pairId: index, emoji: pair.emoji, isFlipped: false, isMatched: false }
+        {
+          id: (i - 1) * 2,
+          pairId: i,
+          imageUrl: `/day2/match ${i}/${i}a.jpeg`,
+          isFlipped: false,
+          isMatched: false
+        },
+        {
+          id: (i - 1) * 2 + 1,
+          pairId: i,
+          imageUrl: `/day2/match ${i}/${i}b.jpeg`,
+          isFlipped: false,
+          isMatched: false
+        }
       );
-    });
+    }
 
     // Shuffle cards
     const shuffled = gameCards.sort(() => Math.random() - 0.5);
@@ -138,8 +141,8 @@ const MemoryGame = ({ onComplete }: MemoryGameProps) => {
 
               {/* Card Front */}
               <div
-                className={`absolute inset-0 rounded-xl flex items-center justify-center backface-hidden ${card.isMatched
-                  ? 'bg-primary/20 border-2 border-primary animate-pulse'
+                className={`absolute inset-0 rounded-xl flex items-center justify-center backface-hidden overflow-hidden ${card.isMatched
+                  ? 'border-2 border-primary'
                   : 'bg-card border-2 border-primary/50'
                   }`}
                 style={{
@@ -147,9 +150,11 @@ const MemoryGame = ({ onComplete }: MemoryGameProps) => {
                   transform: 'rotateY(180deg)',
                 }}
               >
-                <span className={`text-4xl ${card.isMatched ? 'animate-bounce' : ''}`}>
-                  {card.emoji}
-                </span>
+                <img
+                  src={card.imageUrl}
+                  alt="Memory"
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
           </div>

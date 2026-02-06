@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import FloatingHearts from '@/components/FloatingHearts';
@@ -12,6 +12,8 @@ const DayTwo = () => {
   const [showModal, setShowModal] = useState(false);
   const [alreadyCompleted] = useState(() => isDayCompleted(2));
 
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
   useEffect(() => {
     if (!isUnlocked()) {
       navigate('/');
@@ -22,6 +24,25 @@ const DayTwo = () => {
       navigate('/dashboard');
     }
   }, [navigate]);
+
+  // Audio Effect
+  useEffect(() => {
+    const audio = new Audio('/day2/Unnai-Paartha-Pinbu.mp3');
+    audio.loop = true;
+    audioRef.current = audio;
+
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(error => {
+        console.log("Autoplay prevented:", error);
+      });
+    }
+
+    return () => {
+      audio.pause();
+      audioRef.current = null;
+    };
+  }, []);
 
   const handleComplete = () => {
     completeDay(2);

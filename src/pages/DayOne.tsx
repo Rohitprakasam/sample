@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import FloatingHearts from '@/components/FloatingHearts';
@@ -11,14 +11,15 @@ import { motion } from 'framer-motion';
 import { use3DTilt } from '@/hooks/use3DTilt';
 
 // Placeholder image - replace with your couple photo
-const PUZZLE_IMAGE = '/rohit_professional.jpg';
+const PUZZLE_IMAGE = '/day1_carousel/day1_puzzle.jpeg';
 
 // Carousel Images & Audio
 const CAROUSEL_IMAGES = [
-  '/day1_carousel/photo1.png',
-  '/day1_carousel/photo2.jpg',
-  '/day1_carousel/photo3.jpeg',
-  '/day1_carousel/photo4.jpg'
+  '/day1_carousel/replace/photo.jpg',
+  '/day1_carousel/replace/photo1.jpg',
+  '/day1_carousel/replace/photo2.jpg',
+  '/day1_carousel/replace/photo3.avif',
+  '/day1_carousel/replace/photo4.jpg'
 ];
 
 // NOTE: User provided a SoundCloud link. 
@@ -33,11 +34,43 @@ const DayOne = () => {
   const [showCarousel, setShowCarousel] = useState(() => isDayCompleted(1)); // Show immediately if already done
   const { rotateX, rotateY, handleMouseMove, handleMouseLeave } = use3DTilt(10);
 
+  const puzzleAudioRef = useRef<HTMLAudioElement | null>(null);
+
   useEffect(() => {
     if (!isUnlocked()) {
       navigate('/');
     }
   }, [navigate]);
+
+  // Handle Puzzle Audio
+  useEffect(() => {
+    // Only play if NOT showing carousel (i.e., puzzle mode)
+    if (!showCarousel) {
+      const audio = new Audio('/day1_bgm.mp3');
+      audio.loop = true;
+      puzzleAudioRef.current = audio;
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          console.log("Puzzle audio autoplay prevented:", error);
+        });
+      }
+
+      return () => {
+        if (audio) {
+          audio.pause();
+          audio.currentTime = 0;
+        }
+      };
+    } else {
+      // If switching to carousel, ensure puzzle audio stops
+      if (puzzleAudioRef.current) {
+        puzzleAudioRef.current.pause();
+        puzzleAudioRef.current = null;
+      }
+    }
+  }, [showCarousel]);
 
   const handleComplete = () => {
     completeDay(1);
